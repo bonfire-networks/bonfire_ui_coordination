@@ -22,7 +22,6 @@ defmodule Bonfire.UI.Coordination.ProcessLive do
     process = process_filtered(%{id: id, intent_filter: %{"status" => "open"}}, socket)
 
     debug(process: process)
-    nav_items = Bonfire.Common.ExtensionModule.default_nav(:bonfire_ui_coordination)
 
     {:ok,
      socket
@@ -33,7 +32,6 @@ defmodule Bonfire.UI.Coordination.ProcessLive do
        selected_tab: "open",
        #  create_object_type: :task,
        #  smart_input_opts: %{prompt: l("New task")},
-       nav_items: nav_items,
        #  without_sidebar: true,
        process: process,
        #  reply_to_id: process,
