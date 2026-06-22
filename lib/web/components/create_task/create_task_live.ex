@@ -13,4 +13,7 @@ defmodule Bonfire.UI.Coordination.CreateTaskLive do
 
   @behaviour Bonfire.UI.Common.SmartInputModule
   def smart_input_module, do: [:task]
+
+  def smart_input_icon(_), do: "ph:checks-duotone"
+  def smart_input_label(_), do: l("Task")
 end
