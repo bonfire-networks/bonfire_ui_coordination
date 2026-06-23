@@ -7,7 +7,7 @@
     class="!block w-60 z-[910] relative shadow menu menu-compact dropdown-content bg-neutral rounded dropdown_actions"
     role="menu"
     aria-orientation="vertical"
-    aria-labelledby="more-menu"
+    aria-label={l("Task actions")}
   >
     <li>
       <button

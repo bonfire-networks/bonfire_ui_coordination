@@ -23,7 +23,7 @@
             class="w-60 z-[110] !block shadow menu menu-compact dropdown-content bg-neutral rounded dropdown_actions"
             role="menu"
             aria-orientation="vertical"
-            aria-labelledby="more-menu"
+            aria-label={l("Task actions")}
           >
             <li>
               <button
@@ -178,7 +178,7 @@
           class="w-60 z-[110] shadow menu menu-compact dropdown-content bg-neutral rounded dropdown_actions"
           role="menu"
           aria-orientation="vertical"
-          aria-labelledby="more-menu"
+          aria-label={l("Task actions")}
         >
           <li>
            <StatelessComponent

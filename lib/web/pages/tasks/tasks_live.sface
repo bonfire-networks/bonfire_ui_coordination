@@ -72,7 +72,7 @@
           class="!block w-60 z-[910] relative shadow menu menu-compact dropdown-content bg-neutral rounded dropdown_actions"
           role="menu"
           aria-orientation="vertical"
-          aria-labelledby="more-menu"
+          aria-label={l("Task actions")}
         >
           <Bonfire.UI.ValueFlows.AssignItemLive
             field_name={:provider}
@@ -96,7 +96,7 @@
           class="!block w-60 z-[910] relative shadow menu menu-compact dropdown-content bg-neutral rounded dropdown_actions"
           role="menu"
           aria-orientation="vertical"
-          aria-labelledby="more-menu"
+          aria-label={l("Task actions")}
         >
           <Bonfire.UI.Common.MultiselectLive.UserSelectorLive
             type={Bonfire.Classify.Category}
@@ -121,7 +121,7 @@
           class="!block w-60 z-[910] relative shadow menu menu-compact dropdown-content bg-neutral rounded dropdown_actions"
           role="menu"
           aria-orientation="vertical"
-          aria-labelledby="more-menu"
+          aria-label={l("Task actions")}
         >
           <li><LinkPatchLive to="#">{l("Newest")}</LinkPatchLive></li>
           <li><LinkPatchLive to="#">{l("Oldest")}</LinkPatchLive></li>
