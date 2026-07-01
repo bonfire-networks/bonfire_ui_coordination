@@ -13,7 +13,7 @@ defmodule Bonfire.UI.Coordination.TasksLive do
 
   # alias Bonfire.UI.Coordination.ResourceWidget
 
-  declare_extension("Coordination",
+  declare_extension(l("Coordination"),
     href: "/coordination/tasks/me",
     icon: "vscode-icons:file-type-volt",
     emoji: "⚡️",
