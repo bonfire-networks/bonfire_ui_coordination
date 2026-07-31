@@ -10,7 +10,7 @@
           object={@task}
           object_type={Types.object_type(@task)}
         />
-        <Bonfire.UI.Social.Activity.InstanceIconLive object={@task} />
+        <Bonfire.UI.Common.Icons.InstanceIconLive object={@task} />
 
         <div :if={@is_editable?} class="dropdown dropdown-end">
           <button tabindex="0" class="btn btn-ghost btn-circle btn-sm">
