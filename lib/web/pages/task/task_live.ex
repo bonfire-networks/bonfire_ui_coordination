@@ -64,8 +64,9 @@ defmodule Bonfire.UI.Coordination.TaskLive do
     end
   end
 
+  # rendered in a modal via `live_render`, where params are the (atom-keyed) `modal_assigns`
   def mount(_, %{"params" => params} = _session, socket) do
-    mount(params, nil, socket)
+    mount(Enums.stringify_keys(params), nil, socket)
   end
 
   @graphql """
