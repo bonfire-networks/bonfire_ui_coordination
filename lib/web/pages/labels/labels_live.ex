@@ -29,7 +29,7 @@ defmodule Bonfire.UI.Coordination.LabelsLive do
       with {:error, :not_found} <-
              Bonfire.Classify.Categories.get(id, [
                :default_incl_deleted,
-               current_user: current_user(socket)
+               current_user: current_user
              ]) do
         Bonfire.Label.Labels.get_or_create(label_category, "Coordination Labels")
       end
