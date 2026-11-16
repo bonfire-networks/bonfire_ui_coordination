@@ -7,7 +7,7 @@
       {l("Completed")}
     </span>
     <div :if={@process.note} class="!max-w-full mt-3 prose-sm prose">
-      {rich(@process.note)}
+      {rich_untrusted(@process.note)}
     </div>
   </div>
 </Bonfire.UI.Common.WidgetBlockLive>
