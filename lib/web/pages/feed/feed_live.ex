@@ -14,7 +14,7 @@ defmodule Bonfire.UI.Coordination.FeedLive do
 
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
 
-  def mount(params, _session, socket) do
+  def mount(_params, _session, socket) do
     object_types = [ValueFlows.Process, ValueFlows.Planning.Intent, ValueFlows.Proposal]
 
     {:ok,

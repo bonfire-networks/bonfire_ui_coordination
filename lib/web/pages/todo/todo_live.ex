@@ -3,14 +3,6 @@ defmodule Bonfire.UI.Coordination.TodoLive do
 
   use AbsintheClient, schema: Bonfire.API.GraphQL.Schema, action: [mode: :internal]
 
-  alias Bonfire.UI.ValueFlows.IntentCreateActivityLive
-  alias Bonfire.UI.ValueFlows.CreateMilestoneLive
-
-  alias Bonfire.UI.ValueFlows.FiltersLive
-
-  alias Bonfire.Me.Users
-  alias Bonfire.UI.Me.CreateUserLive
-
   # alias Bonfire.UI.Coordination.ResourceWidget
 
   declare_nav_link(l("All tasks"),
@@ -21,7 +13,7 @@ defmodule Bonfire.UI.Coordination.TodoLive do
 
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
 
-  def mount(params, _session, socket) do
+  def mount(_params, _session, socket) do
     intents = intents(%{"action" => "work"}, socket)
 
     {:ok,
@@ -94,7 +86,7 @@ defmodule Bonfire.UI.Coordination.TodoLive do
          %{
            "field" => field,
            "id" => value
-         } = attrs,
+         },
          socket
        ) do
     do_filter(Map.put(%{}, field, value), socket)
@@ -116,7 +108,7 @@ defmodule Bonfire.UI.Coordination.TodoLive do
     {:noreply, patch_to(socket, current_url(socket) <> "?" <> params)}
   end
 
-  def handle_event("filter", %{"_target" => ["search_string"]} = attrs, socket) do
+  def handle_event("filter", %{"_target" => ["search_string"]}, socket) do
     debug("ignore")
     {:noreply, socket}
   end

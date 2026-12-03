@@ -3,17 +3,6 @@ defmodule Bonfire.UI.Coordination.ProcessesLive do
   # use Surface.LiveView
   use AbsintheClient, schema: Bonfire.API.GraphQL.Schema, action: [mode: :internal]
 
-  alias Bonfire.UI.Social.HashtagsLive
-  alias Bonfire.UI.Social.ParticipantsLive
-
-  alias Bonfire.UI.ValueFlows.IntentCreateActivityLive
-  alias Bonfire.UI.ValueFlows.CreateMilestoneLive
-
-  alias Bonfire.UI.ValueFlows.FiltersLive
-
-  alias Bonfire.Me.Users
-  alias Bonfire.UI.Me.CreateUserLive
-
   # alias Bonfire.UI.Coordination.ResourceWidget
 
   declare_nav_link(l("Milestones"),
@@ -24,7 +13,7 @@ defmodule Bonfire.UI.Coordination.ProcessesLive do
 
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
 
-  def mount(params, _session, socket) do
+  def mount(_params, _session, socket) do
     processes = processes(socket)
 
     {:ok,

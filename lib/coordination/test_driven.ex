@@ -11,13 +11,13 @@ defmodule Bonfire.UI.Coordination.TestDrivenCoordination do
     {:noreply, config}
   end
 
-  def handle_cast({:module_finished, %{tests: tests} = tested_module}, config) do
+  def handle_cast({:module_finished, %{tests: tests}}, config) do
     # debug(tested_module, "Test for module done")
     Enum.each(tests, &handle_test(&1, config))
     {:noreply, config}
   end
 
-  def handle_cast(event, config) do
+  def handle_cast(_event, config) do
     # debug(event, "Test event")
     {:noreply, config}
   end
@@ -59,7 +59,7 @@ defmodule Bonfire.UI.Coordination.TestDrivenCoordination do
     end
   end
 
-  defp formatter(:blame_diff, msg, %{colors: colors} = config) do
+  defp formatter(:blame_diff, msg, %{colors: _colors}) do
     "-" <> msg <> "-"
   end
 

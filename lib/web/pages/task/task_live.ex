@@ -2,17 +2,6 @@ defmodule Bonfire.UI.Coordination.TaskLive do
   use Bonfire.UI.Common.Web, :surface_live_view
   use AbsintheClient, schema: Bonfire.API.GraphQL.Schema, action: [mode: :internal]
 
-  alias Bonfire.UI.Social.HashtagsLive
-  alias Bonfire.UI.Social.ParticipantsLive
-
-  alias Bonfire.UI.ValueFlows.IntentCreateActivityLive
-  alias Bonfire.UI.ValueFlows.CreateMilestoneLive
-
-  alias Bonfire.UI.ValueFlows.FiltersLive
-
-  alias Bonfire.Me.Users
-  alias Bonfire.UI.Me.CreateUserLive
-
   # alias Bonfire.UI.Coordination.ResourceWidget
 
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}

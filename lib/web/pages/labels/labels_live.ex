@@ -1,10 +1,6 @@
 defmodule Bonfire.UI.Coordination.LabelsLive do
   use Bonfire.UI.Common.Web, :surface_live_view
 
-  alias Bonfire.UI.Topics.CategoryLive.SubcategoriesLive
-  alias Bonfire.Classify.Web.CommunityLive.CommunityCollectionsLive
-  alias Bonfire.Classify.Web.CollectionLive.CollectionResourcesLive
-
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
 
   def label_id, do: "1ABE1SC1ASS1FYC00RD1NAT10N"
@@ -31,7 +27,9 @@ defmodule Bonfire.UI.Coordination.LabelsLive do
                :default_incl_deleted,
                current_user: current_user
              ]) do
-        Bonfire.Label.Labels.get_or_create(label_category, "Coordination Labels")
+        maybe_apply(Bonfire.Label.Labels, :get_or_create, [label_category, "Coordination Labels"],
+          fallback_return: {:error, :not_found}
+        )
       end
 
     # TODO: query children with boundaries

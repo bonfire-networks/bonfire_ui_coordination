@@ -1,9 +1,6 @@
 defmodule Bonfire.UI.Coordination.LikesLive do
   use Bonfire.UI.Common.Web, :stateful_component
 
-  alias Bonfire.Me.Users
-  alias Bonfire.UI.Me.CreateUserLive
-
   # declare_nav_link(l("Starred"),
   #   page: "favourited",
   #   href: "/coordination/favourited",

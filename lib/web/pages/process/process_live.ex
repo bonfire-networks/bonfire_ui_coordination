@@ -3,17 +3,6 @@ defmodule Bonfire.UI.Coordination.ProcessLive do
   # use Surface.LiveView
   use AbsintheClient, schema: Bonfire.API.GraphQL.Schema, action: [mode: :internal]
 
-  alias Bonfire.UI.Social.HashtagsLive
-  alias Bonfire.UI.Social.ParticipantsLive
-
-  alias Bonfire.UI.ValueFlows.IntentCreateActivityLive
-  alias Bonfire.UI.ValueFlows.CreateMilestoneLive
-
-  alias Bonfire.UI.ValueFlows.FiltersLive
-
-  alias Bonfire.Me.Users
-  alias Bonfire.UI.Me.CreateUserLive
-
   # alias Bonfire.UI.Coordination.ResourceWidget
 
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
@@ -129,11 +118,11 @@ defmodule Bonfire.UI.Coordination.ProcessLive do
     {:noreply, socket |> assign(process: process, selected_tab: status)}
   end
 
-  def handle_params(params, attrs, socket), do: {:noreply, socket}
+  def handle_params(_params, _attrs, socket), do: {:noreply, socket}
 
   def handle_event(
         "search",
-        %{"key" => "Enter", "value" => search_term} = attrs,
+        %{"key" => "Enter", "value" => search_term},
         %{assigns: %{process: process}} = socket
       ) do
     process =
@@ -142,7 +131,7 @@ defmodule Bonfire.UI.Coordination.ProcessLive do
     {:noreply, socket |> assign(process: process)}
   end
 
-  def handle_event("search", attrs, socket) do
+  def handle_event("search", _attrs, socket) do
     {:noreply, socket}
   end
 end
