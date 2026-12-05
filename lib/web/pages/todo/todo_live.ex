@@ -68,19 +68,21 @@ defmodule Bonfire.UI.Coordination.TodoLive do
   """
   def intents(params \\ %{}, socket), do: liveql(socket, :intents, params)
 
-  defp merge_filters(params, extra) do
-    Map.merge(filter_filters(params), extra)
-    |> debug()
-  end
+  # TODO: unused, merged the filters from the params with extra ones
+  # defp merge_filters(params, extra) do
+  #   Map.merge(filter_filters(params), extra)
+  #   |> debug()
+  # end
 
-  defp filter_filters(params) do
-    params
-    |> Map.filter(fn
-      {_, ""} -> false
-      {name, _} when name in @filters -> true
-      _ -> false
-    end)
-  end
+  # TODO: unused, only merge_filters (commented out) called it
+  # defp filter_filters(params) do
+  #   params
+  #   |> Map.filter(fn
+  #     {_, ""} -> false
+  #     {name, _} when name in @filters -> true
+  #     _ -> false
+  #   end)
+  # end
 
   defp do_filter(
          %{

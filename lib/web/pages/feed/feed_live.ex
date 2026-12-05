@@ -72,9 +72,10 @@ defmodule Bonfire.UI.Coordination.FeedLive do
     handle_params(%{"tab" => nil}, nil, socket)
   end
 
-  def handle_params(_nil, _url, socket) do
-    {:noreply, assign(socket, selected_tab: "feed")}
-  end
+  # TODO: shadowed by the clause above, which matches the same args
+  # def handle_params(_nil, _url, socket) do
+  #   {:noreply, assign(socket, selected_tab: "feed")}
+  # end
 
   def handle_event("select_tab", attrs, socket) do
     handle_params(%{"tab" => e(attrs, "name", nil)}, nil, socket)
