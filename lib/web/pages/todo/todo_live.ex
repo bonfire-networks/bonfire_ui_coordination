@@ -62,11 +62,15 @@ defmodule Bonfire.UI.Coordination.TodoLive do
   ]
   @graphql """
   query($filters: IntentSearchParams) {
-    intents(filter: $filters, limit: 200)
-      #{@intent_fields}
+    intents(filter: $filters, first: 200) {
+      edges {
+        node #{@intent_fields}
+      }
+    }
   }
   """
-  def intents(params \\ %{}, socket), do: liveql(socket, :intents, params)
+  def intents(params \\ %{}, socket),
+    do: Bonfire.API.GraphQL.connection_nodes(liveql(socket, :intents, params))
 
   # TODO: unused, merged the filters from the params with extra ones
   # defp merge_filters(params, extra) do

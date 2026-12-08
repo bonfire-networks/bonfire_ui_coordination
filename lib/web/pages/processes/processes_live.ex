@@ -46,17 +46,22 @@ defmodule Bonfire.UI.Coordination.ProcessesLive do
   @graphql """
   {
     processes {
-      __typename
-      id
-      name
-      note
-      has_end
-      intended_outputs {
-        id
-        finished
+      edges {
+        node {
+          __typename
+          id
+          name
+          note
+          has_end
+          intended_outputs {
+            id
+            finished
+          }
+        }
       }
     }
   }
   """
-  def processes(params \\ %{}, socket), do: liveql(socket, :processes, params)
+  def processes(params \\ %{}, socket),
+    do: Bonfire.API.GraphQL.connection_nodes(liveql(socket, :processes, params))
 end
