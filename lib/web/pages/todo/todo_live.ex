@@ -14,7 +14,17 @@ defmodule Bonfire.UI.Coordination.TodoLive do
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
 
   def mount(_params, _session, socket) do
-    intents = intents(%{"action" => "work"}, socket)
+    intents =
+      intents(
+        %{
+          filters:
+            Bonfire.UI.Coordination.ProcessLive.intent_filter_params(
+              %{"action" => "work"},
+              socket
+            )
+        },
+        socket
+      )
 
     {:ok,
      socket
@@ -61,7 +71,7 @@ defmodule Bonfire.UI.Coordination.TodoLive do
     "search_string"
   ]
   @graphql """
-  query($filters: IntentSearchParams) {
+  query($filters: IntentFilterParams) {
     intents(filter: $filters, first: 200) {
       edges {
         node #{@intent_fields}

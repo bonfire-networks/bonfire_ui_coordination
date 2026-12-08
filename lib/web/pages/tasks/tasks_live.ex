@@ -86,7 +86,7 @@ defmodule Bonfire.UI.Coordination.TasksLive do
     "search_string"
   ]
   @graphql """
-  query($filters: IntentSearchParams) {
+  query($filters: IntentFilterParams) {
     intents(filter: $filters, first: 200) {
       edges {
         node #{@intent_fields}
@@ -94,8 +94,22 @@ defmodule Bonfire.UI.Coordination.TasksLive do
     }
   }
   """
-  def intents(params \\ %{}, socket),
-    do: Bonfire.API.GraphQL.connection_nodes(liveql(socket, :intents, params))
+  def intents(params \\ %{}, socket) do
+    params =
+      case params do
+        %{filters: filters} ->
+          Map.put(
+            params,
+            :filters,
+            Bonfire.UI.Coordination.ProcessLive.intent_filter_params(filters, socket)
+          )
+
+        _ ->
+          params
+      end
+
+    Bonfire.API.GraphQL.connection_nodes(liveql(socket, :intents, params))
+  end
 
   def handle_params(%{"tab" => "me" = tab} = params, _url, socket) do
     filters = merge_filters(params, %{"action" => "work", "finished" => false, "agent" => "me"})

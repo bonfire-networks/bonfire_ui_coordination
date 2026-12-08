@@ -8,7 +8,8 @@ defmodule Bonfire.UI.Coordination.ProcessLive do
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
 
   def mount(%{"id" => id} = _params, _session, socket) do
-    process = process_filtered(%{id: id, intent_filter: %{"status" => "open"}}, socket)
+    # TODO: the open and closed tabs need a `finished` filter, which vf-graphql's `ProcessIntentFilterParams` does not have, so the page lists every intent of the process: `%{intent_filter: %{"status" => "open"}}`
+    process = process_filtered(%{id: id}, socket)
 
     debug(process: process)
 
@@ -89,8 +90,36 @@ defmodule Bonfire.UI.Coordination.ProcessLive do
   """
   def intent_fields, do: @intent_fields
 
+  @doc """
+  vf-graphql's `IntentFilterParams` (the `filter` of `intents`) from the filters of the tasks pages, which come from the URL with string keys, `"me"` standing for the signed-in user.
+
+  Two of the page's filters have no vf-graphql param: `tag_ids` is left out, and `agent` (the provider or the receiver) is narrowed to the provider.
+  """
+  def intent_filter_params(filters, socket) do
+    me = fn
+      "me" -> current_user_id(socket)
+      id -> id
+    end
+
+    ids = fn value -> value |> List.wrap() |> Enum.map(me) end
+
+    Enum.reduce(filters, %{}, fn
+      {"search_string", text}, acc -> Map.put(acc, "searchString", text)
+      {"provider", id}, acc -> Map.put(acc, "providerId", ids.(id))
+      {"receiver", id}, acc -> Map.put(acc, "receiverId", ids.(id))
+      {"agent", id}, acc -> Map.put_new(acc, "providerId", ids.(id))
+      {"action", action}, acc -> Map.put(acc, "action", List.wrap(action))
+      {"start_date", date}, acc -> Map.put(acc, "startDate", date)
+      {"end_date", date}, acc -> Map.put(acc, "endDate", date)
+      {"finished", finished}, acc -> Map.put(acc, "finished", finished in [true, "true"])
+      {"status", "open"}, acc -> Map.put_new(acc, "finished", false)
+      {"status", "closed"}, acc -> Map.put_new(acc, "finished", true)
+      _, acc -> acc
+    end)
+  end
+
   @graphql """
-  query($id: ID, $intent_filter: IntentSearchParams) {
+  query($id: ID, $intent_filter: ProcessIntentFilterParams) {
     process(id: $id) {
      __typename
      id
@@ -114,7 +143,8 @@ defmodule Bonfire.UI.Coordination.ProcessLive do
   def process_filtered(params \\ %{}, socket), do: liveql(socket, :process, params)
 
   def handle_params(%{"filter" => status}, _, %{assigns: %{process: process}} = socket) do
-    process = process_filtered(%{id: process.id, intent_filter: %{"status" => status}}, socket)
+    # TODO: the tab's `status` has no vf-graphql filter (see `mount/3`), so only the selected tab changes: `intent_filter: %{"status" => status}`
+    process = process_filtered(%{id: process.id}, socket)
     {:noreply, socket |> assign(process: process, selected_tab: status)}
   end
 
