@@ -31,6 +31,7 @@ defmodule Bonfire.UI.Coordination.ProcessesLive do
        #       icon: "heroicons-solid:pencil-alt"
        #     ]}
        #  ],
+       # TODO: this type doesn't reach the smart input, so the composer opens as the post composer and the user must pick "Process" from the type menu
        create_object_type: :process,
        smart_input_opts: %{prompt: l("New milestone")},
        sidebar_widgets: [
